@@ -1,0 +1,7 @@
+# 開発用ローカル設定（プレビューサーバ定義など・マシン固有）
+.claude/
+
+# OS
+Thumbs.db
+desktop.ini
+*.log

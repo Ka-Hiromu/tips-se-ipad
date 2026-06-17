@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Tips_SE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#11171a" />
+  <!-- iOS: ホーム画面から全画面起動（ブラウザ枠なし） -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tips_SE" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="topbar">
+    <button id="stopAll" class="btn danger">■ 全停止</button>
+    <div class="master">
+      <span>音量</span>
+      <input id="master" type="range" min="0" max="150" value="100" />
+      <span id="masterVal">100%</span>
+    </div>
+    <button id="editToggle" class="btn">✎ 編集</button>
+    <button id="appMenu" class="btn">⚙</button>
+    <span id="voices" class="voices">再生中: 0</span>
+  </header>
+
+  <main>
+    <div id="grid"></div>
+  </main>
+
+  <!-- オーディオ解錠オーバーレイ（iOS要件: 初回タップで開始） -->
+  <div id="unlock">
+    <div class="unlock-card">
+      <div class="unlock-title">Tips_SE</div>
+      <div class="unlock-sub">演劇用ポン出し（iPad版）</div>
+      <div id="unlockMsg" class="unlock-msg">画面をタップして開始</div>
+    </div>
+  </div>
+
+  <!-- パッド設定シート -->
+  <div id="padSheet" class="sheet hidden">
+    <div class="sheet-card">
+      <h2 id="sheetTitle">パッド</h2>
+      <label>表示名 <input id="fName" type="text" placeholder="空ならファイル名" /></label>
+      <label>音量 <input id="fGain" type="range" min="0" max="150" /></label>
+      <label class="row"><input id="fLoop" type="checkbox" /> ループ再生</label>
+      <label class="row"><input id="fExcl" type="checkbox" /> 排他再生（他を止めて鳴らす）</label>
+      <label>フェードイン(秒) <input id="fIn" type="number" min="0" step="0.1" /></label>
+      <label>フェードアウト(秒) <input id="fOut" type="number" min="0" step="0.1" /></label>
+      <div class="sheet-actions">
+        <button id="sheetAssign" class="btn">音源を選択…</button>
+        <button id="sheetClear" class="btn warn" style="display:none">クリア</button>
+      </div>
+      <div id="sheetAssigned" style="display:none"></div>
+      <div class="sheet-actions">
+        <button id="sheetApply" class="btn primary">適用</button>
+        <button id="sheetClose" class="btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- アプリ設定シート -->
+  <div id="appSheet" class="sheet hidden">
+    <div class="sheet-card">
+      <h2>アプリ設定</h2>
+      <label>行数 <input id="aRows" type="number" min="1" max="8" /></label>
+      <label>列数 <input id="aCols" type="number" min="1" max="8" /></label>
+      <label>全停止フェード(秒) <input id="aFadeOut" type="number" min="0" step="0.1" /></label>
+      <div class="sheet-actions">
+        <button id="appApply" class="btn primary">適用</button>
+        <button id="appClose" class="btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="fileInput" type="file" accept="audio/*" hidden />
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

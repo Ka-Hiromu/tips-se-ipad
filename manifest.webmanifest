@@ -1,0 +1,16 @@
+{
+  "name": "Tips_SE ポン出し",
+  "short_name": "Tips_SE",
+  "description": "演劇用ポン出しアプリ（iPad版）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#11171a",
+  "theme_color": "#11171a",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
